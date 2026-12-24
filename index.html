@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="t4BzcMH16M_7qLaC-HPVd_sG8UKOopcc2KsdtPNcaTw" />
   <meta name="robots" content="index, follow" />
   <meta name="description" content="Sarbojeet Tech — Modern business websites, Google Search SEO, lead systems, and AI automation for coaching centers, clinics, hotels, and startups in India." />
   <meta property="og:title" content="Sarbojeet Tech — Web Development & AI Automation" />
@@ -301,4 +300,314 @@
 
   <!-- Direct Email Contact CTA -->
   <section class="max-w-6xl mx-auto px-4 py-12 sm:py-16">
-  
+    <div class="rounded-3xl bg-slate-950 text-white p-8 sm:p-12 dot-grid hero-accent flex flex-col md:flex-row md:items-center md:justify-between gap-6 border border-slate-800">
+      <div class="space-y-2 max-w-xl">
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight">Ready to Build Something Sharp?</h2>
+        <p class="text-sm sm:text-base text-slate-300">Submit a quick inquiry or email directly—I usually reply with a clear plan and timeline within 24 hours.</p>
+        <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-slate-400">Direct Email:</span>
+          <a id="displayEmail" href="mailto:nandansarbojeet8@gmail.com" class="font-bold text-emerald-300 hover:underline">nandansarbojeet8@gmail.com</a>
+          <button type="button" id="copyEmailInlineBtn" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold transition">Copy</button>
+          <span id="inlineEmailCopied" class="hidden text-emerald-400 font-semibold">Copied!</span>
+        </div>
+      </div>
+      <button type="button" data-pkg="General Project Inquiry" class="open-modal-btn px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shrink-0 transition">
+        Start Project Inquiry
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>© 2026 <strong class="text-slate-900">Sarbojeet Tech</strong> • Web Development &amp; AI Automation • Deoghar, India</div>
+      <a href="mailto:nandansarbojeet8@gmail.com" class="font-semibold text-slate-700 hover:text-emerald-700 transition">nandansarbojeet8@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Project Inquiry Modal (Google Sheet + Email Ready) -->
+  <div id="inquiryModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-950">Start a Project</h3>
+          <p class="text-xs text-slate-500">Send your details — get a clear plan within 24 hours.</p>
+        </div>
+        <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <form id="inquiryForm" class="space-y-3">
+        <div>
+          <label for="clientName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name / Business Name</label>
+          <input id="clientName" type="text" required placeholder="e.g. Horizon Coaching Center" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label for="clientEmail" class="block text-xs font-semibold text-slate-700 mb-1">Your Email ID</label>
+          <input id="clientEmail" type="email" required placeholder="e.g. you@gmail.com" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bizType" class="block text-xs font-semibold text-slate-700 mb-1">Business Type</label>
+            <select id="bizType" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Coaching Institute">Coaching Institute</option>
+              <option value="Clinic / Diagnostic Lab">Clinic / Lab</option>
+              <option value="Hotel / Guesthouse">Hotel / Guesthouse</option>
+              <option value="Local Shop / Service">Local Shop / Service</option>
+              <option value="Startup / AI Product">Startup / AI Product</option>
+            </select>
+          </div>
+          <div>
+            <label for="pkgSelect" class="block text-xs font-semibold text-slate-700 mb-1">Package</label>
+            <select id="pkgSelect" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Starter Website (₹3,500)">Starter (₹3,500)</option>
+              <option value="Business Pro + SEO (₹6,500)">Pro + SEO (₹6,500)</option>
+              <option value="AI & Automation (From ₹5,000)">AI &amp; Automation</option>
+              <option value="General Project Inquiry">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="projectNote" class="block text-xs font-semibold text-slate-700 mb-1">Short Project Goal (Optional)</label>
+          <textarea id="projectNote" rows="2" placeholder="e.g. Need a clean mobile site with Google Maps & inquiry form..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+        <button id="submitInquiryBtn" type="submit" class="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-emerald-600 text-white text-sm font-bold transition">
+          Submit Project Inquiry
+        </button>
+      </form>
+
+      <div id="previewBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 space-y-2.5">
+        <div id="sheetStatusBadge" class="hidden text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 rounded-lg px-2.5 py-1"></div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Email Draft Ready</div>
+        <p id="previewText" class="text-xs text-slate-800 leading-relaxed whitespace-pre-line"></p>
+        <div class="flex gap-2">
+          <button type="button" id="copyBtn" class="flex-1 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Copy Text</button>
+          <a id="mailLink" href="mailto:nandansarbojeet8@gmail.com" class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold text-center">Open Email App</a>
+        </div>
+        <div id="copyNote" class="hidden text-[11px] text-emerald-700 font-semibold text-center">Copied to clipboard!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONTACT_EMAIL = 'nandansarbojeet8@gmail.com';
+    // Paste your Google Apps Script Web App URL inside the quotes below
+    // to auto-save inquiries to Google Sheets + send email alerts.
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbya9rI_OLTAucl5xBcypIWQJezdIDPy8aUwsGPcQKy0KF3kM0wM4GdMm8zgwc9YtGDtbA/exec';
+
+    document.getElementById('displayEmail').textContent = CONTACT_EMAIL;
+    document.getElementById('displayEmail').href = `mailto:${CONTACT_EMAIL}`;
+
+    const SERVICES = {
+      web: {
+        tag: 'Business Websites',
+        title: 'Modern, Mobile-First Pages Built to Convert',
+        desc: 'Most local customers visit your link on a phone over 4G/5G. I build lightweight, fast-loading websites with crisp typography, clear pricing, and zero clutter.',
+        ideal: 'Coaching centers, dental/medical clinics, diagnostic labs, hotels & local businesses.',
+        items: ['Custom responsive layout', 'Services, fees & timings cards', 'Photo gallery & interactive FAQs', 'Clickable Google Maps location card']
+      },
+      seo: {
+        tag: 'SEO & Lead Capture',
+        title: 'Get Found on Google & Capture Every Inquiry',
+        desc: 'A pretty website means nothing if nobody finds it or if leads get lost. Every Pro site ships ready for search engines and structured lead collection.',
+        ideal: 'Growing institutes and service businesses looking for steady organic discovery.',
+        items: ['Google Search Console indexing setup', 'Clean meta descriptions & social preview cards', 'robots.txt configured for crawling', 'Forms connected directly to Google Sheets']
+      },
+      ai: {
+        tag: 'AI & Automation',
+        title: 'Smart Workflows That Save Hours Every Week',
+        desc: 'Replace repetitive manual tasks with simple, owner-friendly automation: instant email alerts, welcome sequences, interactive polls, and custom web tools.',
+        ideal: 'Founders, educators, and busy owners tired of replying to the same questions.',
+        items: ['Auto Welcome Email & admin alerts', 'Owner-editable Google Sheet control panel', 'Interactive feature polls & calculators', 'Clean prototype / MVP web interfaces']
+      }
+    };
+
+    const FAQS = [
+      {
+        q: 'How long does it take to launch a website?',
+        a: 'A Starter Website is typically ready for preview in 3–4 days. A Business Pro + SEO site takes around 4–6 days once all your business text and photos are shared.'
+      },
+      {
+        q: 'Are there monthly hosting fees?',
+        a: 'For standard business landing pages, free reliable hosting keeps your monthly cost at ₹0. If you want a custom domain (like yourbusiness.in), that costs roughly ₹800–₹1,000/year paid directly to your domain provider.'
+      },
+      {
+        q: 'How do I request changes or updates later?',
+        a: 'Business Pro includes 2 free revision rounds during launch. Future small updates (fees, timings, notices) can be done quickly via email—or self-edited if connected to a Google Sheet.'
+      },
+      {
+        q: 'How do we get started?',
+        a: 'Click any "Start a Project" button, fill in your business name, email, and package, and submit. You will get a reply with a clear scope and timeline within 24 hours.'
+      }
+    ];
+
+    function renderService(key) {
+      const s = SERVICES[key];
+      document.getElementById('servicePanel').innerHTML = `
+        <div class="md:col-span-7 space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">${s.tag}</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-950 leading-tight">${s.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+          <div class="text-xs text-slate-500 pt-1"><strong class="text-slate-800">Best for:</strong> ${s.ideal}</div>
+        </div>
+        <div class="md:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Key Deliverables</div>
+          <ul class="space-y-2.5 text-sm text-slate-800">
+            ${s.items.map(i => `<li class="flex gap-2.5"><span class="text-emerald-600 font-bold">✓</span><span>${i}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      document.querySelectorAll('.svc-tab').forEach(btn => {
+        const active = btn.dataset.svc === key;
+        btn.className = active
+          ? 'svc-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-950 text-white shadow-sm transition'
+          : 'svc-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-950 transition';
+      });
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = FAQS.map((f, idx) => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" data-fi="${idx}" class="faq-btn w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-100 transition">
+            <span class="text-sm font-bold text-slate-900">${f.q}</span>
+            <span class="faq-icon text-emerald-700 font-black text-lg leading-none">+</span>
+          </button>
+          <div class="faq-ans hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">${f.a}</div>
+        </div>
+      `).join('');
+      list.querySelectorAll('.faq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ans = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          const open = !ans.classList.contains('hidden');
+          ans.classList.toggle('hidden');
+          icon.textContent = open ? '+' : '−';
+        });
+      });
+    }
+
+    function copyText(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onDone();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onDone();
+      }
+    }
+
+    document.querySelectorAll('.svc-tab').forEach(btn => {
+      btn.addEventListener('click', () => renderService(btn.dataset.svc));
+    });
+
+    document.getElementById('copyEmailInlineBtn').addEventListener('click', () => {
+      copyText(CONTACT_EMAIL, () => {
+        const el = document.getElementById('inlineEmailCopied');
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 2000);
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('inquiryModal');
+    const pkgSelect = document.getElementById('pkgSelect');
+    const previewBox = document.getElementById('previewBox');
+    const previewText = document.getElementById('previewText');
+    const mailLink = document.getElementById('mailLink');
+    const copyNote = document.getElementById('copyNote');
+    const sheetStatusBadge = document.getElementById('sheetStatusBadge');
+    const submitBtn = document.getElementById('submitInquiryBtn');
+
+    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.pkg;
+        if (p) {
+          const match = [...pkgSelect.options].find(o => o.value === p);
+          if (match) pkgSelect.value = match.value;
+        }
+        previewBox.classList.add('hidden');
+        copyNote.classList.add('hidden');
+        sheetStatusBadge.classList.add('hidden');
+        modal.classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    document.getElementById('inquiryForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const biz = document.getElementById('bizType').value;
+      const pkg = pkgSelect.value;
+      const note = document.getElementById('projectNote').value.trim();
+
+      const subject = `Project Inquiry: ${pkg} — ${name}`;
+      const body = `Hi Sarbojeet,\n\nI'm ${name} (${biz}).\nEmail: ${email}\nPackage: ${pkg}` +
+        (note ? `\n\nProject goal: ${note}` : '') +
+        `\n\nLooking forward to hearing from you!`;
+
+      previewText.textContent = body;
+      mailLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      copyNote.classList.add('hidden');
+
+      if (SCRIPT_URL && SCRIPT_URL.startsWith('https://script.google.com/')) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving Inquiry...';
+        try {
+          await fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'sarbojeet_tech_inquiry',
+              name,
+              email,
+              biz,
+              pkg,
+              note
+            })
+          });
+          sheetStatusBadge.textContent = '✓ Saved! You can also send it directly via email below.';
+          sheetStatusBadge.classList.remove('hidden');
+        } catch (err) {
+          sheetStatusBadge.textContent = 'Please tap "Open Email App" below to send your inquiry.';
+          sheetStatusBadge.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Project Inquiry';
+        }
+      } else {
+        sheetStatusBadge.classList.add('hidden');
+      }
+
+      previewBox.classList.remove('hidden');
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      copyText(previewText.textContent, () => {
+        copyNote.classList.remove('hidden');
+        setTimeout(() => copyNote.classList.add('hidden'), 2000);
+      });
+    });
+
+    renderService('web');
+    renderFaqs();
+  </script>
+</body>
+</html>
