@@ -208,6 +208,53 @@
       }
       .card-lift:hover { transform: none !important; }
     }
+
+    /* Floating Top Language Toggle */
+    #langFloat {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #langFloat.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, -18px);
+      pointer-events: none;
+    }
+    .lang-btn.active {
+      background: linear-gradient(120deg, #10b981, #0ea5e9);
+      color: #020617;
+      box-shadow: 0 4px 14px -3px rgba(16, 185, 129, 0.55);
+    }
+
+    /* Attractive Animated Gradient Border for Dark ID Card */
+    .id-card-frame {
+      position: relative;
+      padding: 1.5px;
+      border-radius: 1.6rem;
+      background: linear-gradient(135deg, rgba(16,185,129,0.75), rgba(15,23,42,0.4) 38%, rgba(56,189,248,0.75) 75%, rgba(16,185,129,0.55));
+      background-size: 240% 240%;
+      animation: borderShift 8s ease infinite;
+      box-shadow: 0 28px 65px -20px rgba(16, 185, 129, 0.28), 0 18px 40px -24px rgba(15, 23, 42, 0.7);
+    }
+    @keyframes borderShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .id-card-inner {
+      position: relative;
+      border-radius: 1.5rem;
+      background:
+        radial-gradient(ellipse 70% 50% at 90% 0%, rgba(16, 185, 129, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 0% 100%, rgba(14, 165, 233, 0.18), transparent 60%),
+        #020617;
+      overflow: hidden;
+    }
+    .id-card-grid {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .id-card-frame { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-emerald-200 selection:text-slate-950">
@@ -225,6 +272,7 @@
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
         <a href="#services" class="hover:text-slate-950 transition">Capabilities</a>
         <a href="#work" class="hover:text-slate-950 transition">Featured Work</a>
+        <a href="#about" class="hover:text-slate-950 transition">About</a>
         <a href="#pricing" class="hover:text-slate-950 transition">Packages</a>
         <a href="#faq" class="hover:text-slate-950 transition">FAQ</a>
       </nav>
@@ -238,6 +286,19 @@
     </div>
   </header>
 
+  <!-- Floating Top Language Switcher (disappears after hero scroll) -->
+  <div id="langFloat" class="fixed top-[72px] left-1/2 -translate-x-1/2 z-40">
+    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-950/90 backdrop-blur-md border border-white/15 shadow-2xl shadow-slate-950/30">
+      <button type="button" data-lang="en" class="lang-btn active px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-wide text-slate-200 transition cursor-pointer">
+        English
+      </button>
+      <button type="button" data-lang="hi" class="lang-btn px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-wide text-slate-200 hover:text-white transition cursor-pointer">
+        Hinglish
+      </button>
+    </div>
+  </div>
+
+
   <!-- Hero -->
   <section id="top" class="bg-slate-950 text-white dot-grid hero-accent border-b border-slate-800">
     <div class="hero-orb hero-orb-1"></div>
@@ -248,23 +309,23 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Website Designer in Deoghar • Available for Projects
+            <span data-i18n="hero_badge">Website Designer in Deoghar • Available for Projects</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06]">
-            Websites &amp; AI Automation Built to <span class="text-gradient">Bring You Real Clients.</span>
+            <span data-i18n="hero_title">Websites &amp; AI Automation Built to <span class="text-gradient">Bring You Real Clients.</span></span>
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
-            I design fast, mobile-first business websites, Google-indexed landing pages, and automated lead systems for <strong class="text-white">coaching institutes, clinics, labs, hotels, and startups</strong>—with clean UI and zero agency bloat.
+            <span data-i18n="hero_sub">I design fast, mobile-first business websites, Google-indexed landing pages, and automated lead systems for <strong class="text-white">coaching institutes, clinics, labs, hotels, and startups</strong>—with clean UI and zero agency bloat.</span>
           </p>
 
           <div class="flex flex-wrap gap-3 pt-1">
             <button type="button" data-pkg="Business Pro + SEO (₹6,499)" class="open-modal-btn btn-shimmer px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition">
-              Send Project Inquiry
+              <span data-i18n="hero_cta1">Send Project Inquiry</span>
             </button>
             <a href="#work" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition">
-              See Featured Builds
+              <span data-i18n="hero_cta2">See Featured Builds</span>
             </a>
           </div>
         </div>
@@ -407,12 +468,123 @@
     </div>
   </section>
 
+  <!-- About Sarbojeet Tech -->
+  <section id="about" class="max-w-6xl mx-auto px-4 py-14 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Left: Studio Story & Builder Role -->
+      <div class="lg:col-span-7 space-y-5 reveal">
+        <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-700 font-mono-label">
+          <span class="w-6 h-[2px] bg-emerald-500 rounded-full"></span>
+          <span data-i18n="about_eyebrow">About Sarbojeet Tech</span>
+        </div>
+        <h2 data-i18n="about_heading" class="text-2xl sm:text-4xl font-extrabold text-slate-950 leading-tight">
+          Built by a <span class="text-emerald-600">Developer &amp; Builder</span> for Growing Businesses.
+        </h2>
+        <p data-i18n="about_p1" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Based in <strong class="text-slate-900">Deoghar, Jharkhand</strong>, Sarbojeet Tech is a founder-led coding, web development, and automation studio. I design responsive interfaces, write clean front-end code, and connect real Google Sheets &amp; email backends that turn website visitors into customers.
+        </p>
+        <p data-i18n="about_p2" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+          Unlike traditional agencies with slow layers and hidden monthly fees, you work <strong class="text-slate-900">directly with the coder and builder</strong>—from layout and SEO indexing to automated lead pipelines and interactive tools.
+        </p>
+
+        <!-- In-House R&D highlight: Caspior AI -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-950 text-white border border-slate-800 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-[11px] font-mono-label uppercase tracking-wider text-emerald-300 font-bold" data-i18n="caspior_tag">Currently Building</span>
+          <span class="text-xs text-slate-200" data-i18n="caspior_desc"><strong>Caspior AI</strong> — in-house AI assistant web app &amp; workflow experiments</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider font-mono-label">01 • Direct</div>
+            <div data-i18n="pillar1_title" class="text-sm font-bold text-slate-950 mt-1">Zero Middlemen</div>
+            <p data-i18n="pillar1_desc" class="text-xs text-slate-500 mt-1 leading-relaxed">Talk straight with the developer from idea to live launch.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider font-mono-label">02 • Clean Code</div>
+            <div data-i18n="pillar2_title" class="text-sm font-bold text-slate-950 mt-1">Mobile-First Craft</div>
+            <p data-i18n="pillar2_desc" class="text-xs text-slate-500 mt-1 leading-relaxed">Lightweight, fast-loading builds tuned for 4G/5G phones.</p>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider font-mono-label">03 • Honest</div>
+            <div data-i18n="pillar3_title" class="text-sm font-bold text-slate-950 mt-1">No Surprise Fees</div>
+            <p data-i18n="pillar3_desc" class="text-xs text-slate-500 mt-1 leading-relaxed">Fixed transparent pricing with written scope upfront.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Ultra-Attractive Dark Developer ID Card -->
+      <div class="lg:col-span-5 reveal delay-1">
+        <div class="id-card-frame card-lift">
+          <div class="id-card-inner id-card-grid spotlight-card p-7 sm:p-8 text-white space-y-6">
+            <!-- Top ID Header -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-4">
+                <div class="relative shrink-0">
+                  <div class="w-15 h-15 w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-400 to-sky-500 text-slate-950 font-black text-xl flex items-center justify-center shadow-lg shadow-emerald-500/30 ring-2 ring-white/20">
+                    ST
+                  </div>
+                  <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-slate-950" title="Available for projects"></span>
+                </div>
+                <div>
+                  <div class="text-xl font-extrabold tracking-tight leading-tight">Sarbojeet Tech</div>
+                  <div data-i18n="id_role" class="text-xs text-emerald-300 font-semibold mt-0.5">Coder • Web Developer • Builder</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">Deoghar, Jharkhand • Remote India</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-mono-label font-bold text-emerald-300 uppercase tracking-wider shrink-0">
+                Active
+              </span>
+            </div>
+
+            <!-- Role / Stack Chips -->
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-mono-label text-slate-200">HTML / CSS / JS</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-mono-label text-slate-200">Local SEO</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-[11px] font-mono-label text-slate-200">Apps Script</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-mono-label text-emerald-300">Caspior AI Lab</span>
+            </div>
+
+            <!-- Glassmorphic Stats Grid -->
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
+              <div class="rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 p-4 transition">
+                <div class="text-2xl font-black text-white">3–6d</div>
+                <div data-i18n="stat1" class="text-[11px] text-slate-400 mt-0.5">Typical Launch Time</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 p-4 transition">
+                <div class="text-2xl font-black text-emerald-400">₹0/mo</div>
+                <div data-i18n="stat2" class="text-[11px] text-slate-400 mt-0.5">Free Hosting Setup</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-sky-400/40 p-4 transition">
+                <div class="text-2xl font-black text-sky-400">100%</div>
+                <div data-i18n="stat3" class="text-[11px] text-slate-400 mt-0.5">Mobile-Responsive</div>
+              </div>
+              <div class="rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/10 hover:border-emerald-400/40 p-4 transition">
+                <div class="text-2xl font-black text-white">1-on-1</div>
+                <div data-i18n="stat4" class="text-[11px] text-slate-400 mt-0.5">Direct Builder Support</div>
+              </div>
+            </div>
+
+            <!-- Bottom Action Bar -->
+            <div class="pt-2 flex items-center justify-between gap-3">
+              <span data-i18n="id_footer" class="text-xs text-slate-400">Need a website or automation?</span>
+              <button type="button" data-pkg="General Project Inquiry" data-i18n="id_cta"
+                class="open-modal-btn btn-shimmer px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-400 hover:from-emerald-400 hover:to-sky-300 text-slate-950 text-xs font-extrabold transition shadow-lg shadow-emerald-500/20 shrink-0">
+                Let's Talk →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Clear Service Packages -->
   <section id="pricing" class="max-w-6xl mx-auto px-4 py-14 sm:py-20 space-y-10">
     <div class="text-center max-w-2xl mx-auto space-y-2">
       <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">Transparent Packages</div>
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950">Simple, Honest Pricing</h2>
-      <p class="text-sm text-slate-600">Pick the package that fits your business stage—no surprise fees. Tap <strong>Details Required</strong> on any card to see what to send before we start.</p>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-950"><span data-i18n="pricing_title">Simple, Honest Pricing</span></h2>
+      <p class="text-sm text-slate-600"><span data-i18n="pricing_sub">Pick the package that fits your business stage—no surprise fees. Tap <strong>Details Required</strong> on any card to see what to send before we start.</span></p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
@@ -501,9 +673,9 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <div class="text-xs font-bold uppercase tracking-widest text-emerald-700">Combo &amp; Upgrade Guide</div>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-0.5">All 6 Pricing Options at a Glance</h3>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 mt-0.5"><span data-i18n="combo_title">All 6 Pricing Options at a Glance</span></h3>
         </div>
-        <p class="text-xs text-slate-500">No double charging—SEO upgrades only pay the difference.</p>
+        <p class="text-xs text-slate-500"><span data-i18n="combo_sub">No double charging—SEO upgrades only pay the difference.</span></p>
       </div>
 
       <div class="overflow-x-auto">
@@ -1162,7 +1334,7 @@
     // Desktop cursor spotlight glow on featured cards
     (function initSpotlight() {
       if (!window.matchMedia('(pointer: fine)').matches) return;
-      document.querySelectorAll('#pricing .grid > article, #work article').forEach(card => {
+      document.querySelectorAll('#pricing .grid > article, #work article, #about .spotlight-card').forEach(card => {
         card.classList.add('spotlight-card');
         card.addEventListener('mousemove', e => {
           const rect = card.getBoundingClientRect();
@@ -1170,6 +1342,108 @@
           card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
         });
       });
+    })();
+
+    // === Floating English / Hinglish Language Toggle ===
+    (function initLanguageToggle() {
+      const TRANSLATIONS = {
+        en: {
+          hero_badge: 'Website Designer in Deoghar • Available for Projects',
+          hero_title: 'Websites &amp; AI Automation Built to <span class="text-gradient">Bring You Real Clients.</span>',
+          hero_sub: 'I design fast, mobile-first business websites, Google-indexed landing pages, and automated lead systems for <strong class="text-white">coaching institutes, clinics, labs, hotels, and startups</strong>—with clean UI and zero agency bloat.',
+          hero_cta1: 'Send Project Inquiry',
+          hero_cta2: 'See Featured Builds',
+          about_eyebrow: 'About Sarbojeet Tech',
+          about_heading: 'Built by a <span class="text-emerald-600">Developer &amp; Builder</span> for Growing Businesses.',
+          about_p1: 'Based in <strong class="text-slate-900">Deoghar, Jharkhand</strong>, Sarbojeet Tech is a founder-led coding, web development, and automation studio. I design responsive interfaces, write clean front-end code, and connect real Google Sheets &amp; email backends that turn website visitors into customers.',
+          about_p2: 'Unlike traditional agencies with slow layers and hidden monthly fees, you work <strong class="text-slate-900">directly with the coder and builder</strong>—from layout and SEO indexing to automated lead pipelines and interactive tools.',
+          caspior_tag: 'Currently Building',
+          caspior_desc: '<strong>Caspior AI</strong> — in-house AI assistant web app &amp; workflow experiments',
+          pillar1_title: 'Zero Middlemen',
+          pillar1_desc: 'Talk straight with the developer from idea to live launch.',
+          pillar2_title: 'Mobile-First Craft',
+          pillar2_desc: 'Lightweight, fast-loading builds tuned for 4G/5G phones.',
+          pillar3_title: 'No Surprise Fees',
+          pillar3_desc: 'Fixed transparent pricing with written scope upfront.',
+          id_role: 'Coder • Web Developer • Builder',
+          stat1: 'Typical Launch Time',
+          stat2: 'Free Hosting Setup',
+          stat3: 'Mobile-Responsive',
+          stat4: 'Direct Builder Support',
+          id_footer: 'Need a website or automation?',
+          id_cta: "Let's Talk →",
+          pricing_title: 'Simple, Honest Pricing',
+          pricing_sub: 'Pick the package that fits your business stage—no surprise fees. Tap <strong>Details Required</strong> on any card to see what to send before we start.',
+          combo_title: 'All 6 Pricing Options at a Glance',
+          combo_sub: 'No double charging—SEO upgrades only pay the difference.'
+        },
+        hi: {
+          hero_badge: 'Deoghar ke Website Designer • Naye Projects ke Liye Ready',
+          hero_title: 'Aisi Websites aur AI Automation jo <span class="text-gradient">Asli Clients Laaye.</span>',
+          hero_sub: 'Main <strong class="text-white">coaching centers, clinics, labs, hotels aur startups</strong> ke liye fast, mobile-first websites, Google SEO pages aur automated lead systems banata hoon—clean UI aur bina kisi hidden charge ke.',
+          hero_cta1: 'Project Inquiry Bhejo',
+          hero_cta2: 'Featured Kaam Dekho',
+          about_eyebrow: 'Sarbojeet Tech ke Baare Me',
+          about_heading: 'Ek <span class="text-emerald-600">Developer &amp; Builder</span> dwara Growing Businesses ke Liye.',
+          about_p1: '<strong class="text-slate-900">Deoghar, Jharkhand</strong> me based, Sarbojeet Tech ek founder-led coding, web development aur automation studio hai. Main clean responsive UI design karta hoon, front-end code likhta hoon aur real Google Sheets + email backend jodta hoon jo visitors ko asli inquiries me badle.',
+          about_p2: 'Badi agencies ke slow process aur hidden monthly charges ke bajay, yahan aap <strong class="text-slate-900">seedha coder aur builder se kaam</strong> karte hain—design aur Google indexing se lekar automated lead pipelines tak.',
+          caspior_tag: 'Abhi Ban Raha Hai',
+          caspior_desc: '<strong>Caspior AI</strong> — in-house AI assistant web app aur smart workflow project',
+          pillar1_title: 'Zero Middlemen',
+          pillar1_desc: 'Idea se live launch tak seedha developer se baat hogi.',
+          pillar2_title: 'Mobile-First Speed',
+          pillar2_desc: '4G/5G phones pe tezi se khulne wali halka aur fast design.',
+          pillar3_title: 'Saaf Pricing',
+          pillar3_desc: 'Pehle se fix written scope aur price—koi surprise fee nahi.',
+          id_role: 'Coder • Web Developer • Builder',
+          stat1: 'Launch ka Time',
+          stat2: 'Free Hosting Setup',
+          stat3: 'Mobile-Responsive',
+          stat4: 'Direct Builder Support',
+          id_footer: 'Website ya automation banwani hai?',
+          id_cta: 'Baat Karein →',
+          pricing_title: 'Seedhi aur Saaf Pricing',
+          pricing_sub: 'Apne business ke hisaab se package chuniye—koi hidden fee nahi. Shuru karne se pehle kya bhejna hai, dekhne ke liye <strong>Details Required</strong> pe tap karein.',
+          combo_title: 'Saare 6 Pricing Options Ek Nazar Me',
+          combo_sub: 'Double charge bilkul nahi—SEO upgrade pe sirf difference dena hai.'
+        }
+      };
+
+      const langFloat = document.getElementById('langFloat');
+      const heroEl = document.getElementById('top');
+      const btns = document.querySelectorAll('.lang-btn');
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+        btns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        try { localStorage.setItem('st_lang', lang); } catch (e) {}
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      // Restore saved preference (default English)
+      try {
+        const saved = localStorage.getItem('st_lang');
+        if (saved === 'hi') applyLanguage('hi');
+      } catch (e) {}
+
+      // Show floating toggle ONLY while user is in the top Hero layout
+      function updateLangFloat() {
+        if (!langFloat || !heroEl) return;
+        const heroBottom = heroEl.getBoundingClientRect().bottom;
+        const hide = heroBottom <= 140;
+        langFloat.classList.toggle('is-hidden', hide);
+      }
+
+      window.addEventListener('scroll', updateLangFloat, { passive: true });
+      window.addEventListener('resize', updateLangFloat, { passive: true });
+      updateLangFloat();
     })();
   </script>
 </body>
